@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经济参考报调试</title>
+</head>
+<body>
+    <h1>经济参考报HTML结构分析</h1>
+    <button onclick="analyzeJJCKB()">分析经济参考报页面结构</button>
+    <div id="result"></div>
+
+    <script>
+        async function analyzeJJCKB() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>正在分析...</p>';
+            
+            try {
+                const url = 'http://dz.jjckb.cn/www/pages/webpage2009/html/2025-09/18/node_2.htm';
+                const response = await fetch(url, { 
+                    mode: 'cors',
+                    headers: {
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const html = await response.text();
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                
+                let analysis = '<h2>HTML结构分析结果：</h2>';
+                
+                // 查找所有table元素
+                const tables = doc.querySelectorAll('table');
+                analysis += `<p><strong>总table数量:</strong> ${tables.length}</p>`;
+                
+                // 查找特定的table.hei12
+                const hei12Tables = doc.querySelectorAll('table.hei12');
+                analysis += `<p><strong>table.hei12数量:</strong> ${hei12Tables.length}</p>`;
+                
+                // 查找td[bgcolor="#dbd9db"]
+                const boardNameCells = doc.querySelectorAll('td[bgcolor="#dbd9db"]');
+                analysis += `<p><strong>td[bgcolor="#dbd9db"]数量:</strong> ${boardNameCells.length}</p>`;
+                
+                // 查找ul.ul02_l
+                const newsLists = doc.querySelectorAll('ul.ul02_l');
+                analysis += `<p><strong>ul.ul02_l数量:</strong> ${newsLists.length}</p>`;
+                
+                // 查找所有链接
+                const allLinks = doc.querySelectorAll('a[href]');
+                const contentLinks = Array.from(allLinks).filter(link => 
+                    link.href && link.href.includes('content_')
+                );
+                analysis += `<p><strong>总链接数:</strong> ${allLinks.length}</p>`;
+                analysis += `<p><strong>content_链接数:</strong> ${contentLinks.length}</p>`;
+                
+                // 显示content链接示例
+                if (contentLinks.length > 0) {
+                    analysis += '<h3>Content链接示例：</h3><ul>';
+                    contentLinks.slice(0, 5).forEach(link => {
+                        analysis += `<li><strong>${link.textContent?.trim()}</strong><br>→ ${link.href}</li>`;
+                    });
+                    analysis += '</ul>';
+                }
+                
+                // 查找版面标题模式
+                const bodyText = doc.body.textContent || '';
+                const boardMatches = bodyText.match(/第[A-Z]\d+版[：:]/g);
+                if (boardMatches) {
+                    analysis += `<h3>找到的版面标题模式：</h3><ul>`;
+                    [...new Set(boardMatches)].forEach(match => {
+                        analysis += `<li>${match}</li>`;
+                    });
+                    analysis += '</ul>';
+                }
+                
+                resultDiv.innerHTML = analysis;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<p style="color: red;">错误: ${error.message}</p>`;
+                console.error('分析错误:', error);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>日期范围功能测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .result { margin: 10px 0; padding: 10px; background: #f0f0f0; }
+        input { margin: 5px; padding: 5px; }
+        button { margin: 5px; padding: 8px 15px; }
+    </style>
+</head>
+<body>
+    <h1>日期范围功能测试</h1>
+    
+    <div class="test-section">
+        <h3>测试 1: 单日日期</h3>
+        <p>开始日期: 2024-01-15, 结束日期: 2024-01-15</p>
+        <div class="result" id="test1"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>测试 2: 多日日期范围</h3>
+        <p>开始日期: 2024-01-15, 结束日期: 2024-01-18</p>
+        <div class="result" id="test2"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>测试 3: 包含周末的日期范围</h3>
+        <p>开始日期: 2024-01-13 (周六), 结束日期: 2024-01-15 (周一)</p>
+        <div class="result" id="test3"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>测试 4: 周日过滤测试</h3>
+        <p>测试哪些报纸在周日不发布</p>
+        <div class="result" id="test4"></div>
+    </div>
+
+    <script>
+        // 复制popup.js中的相关函数
+        function generateDateRange(startDate, endDate) {
+            const dates = [];
+            const current = new Date(startDate);
+            const end = new Date(endDate);
+            
+            while (current <= end) {
+                dates.push(current.toISOString().split('T')[0]);
+                current.setDate(current.getDate() + 1);
+            }
+            
+            return dates;
+        }
+
+        function isSunday(dateStr) {
+            const date = new Date(dateStr);
+            return date.getDay() === 0;
+        }
+
+        function hasWeekendEdition(key) {
+            const weekendNewspapers = ['rmrb', 'gmrb', 'jjrb'];
+            return weekendNewspapers.includes(key);
+        }
+
+        // 测试函数
+        function runTests() {
+            // 测试 1: 单日
+            const range1 = generateDateRange('2024-01-15', '2024-01-15');
+            document.getElementById('test1').innerHTML = 
+                `生成日期: ${range1.join(', ')}<br>预期: 1天，实际: ${range1.length}天`;
+
+            // 测试 2: 多日范围
+            const range2 = generateDateRange('2024-01-15', '2024-01-18');
+            document.getElementById('test2').innerHTML = 
+                `生成日期: ${range2.join(', ')}<br>预期: 4天，实际: ${range2.length}天`;
+
+            // 测试 3: 包含周末
+            const range3 = generateDateRange('2024-01-13', '2024-01-15');
+            document.getElementById('test3').innerHTML = 
+                `生成日期: ${range3.join(', ')}<br>预期: 3天，实际: ${range3.length}天<br>` +
+                `周末检查: ${range3.map(d => `${d}(${isSunday(d) ? '周日' : '非周日'})`).join(', ')}`;
+
+            // 测试 4: 周日过滤
+            const newspapers = ['rmrb', 'gmrb', 'jjrb', 'zqsb', 'zqb', 'zqrb'];
+            const sundayResults = newspapers.map(paper => 
+                `${paper}: ${hasWeekendEdition(paper) ? '周日发布' : '周日不发布'}`
+            );
+            document.getElementById('test4').innerHTML = sundayResults.join('<br>');
+        }
+
+        // 页面加载后运行测试
+        window.onload = runTests;
+    </script>
+</body>
+</html>

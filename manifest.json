@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "News Epaper Scraper",
+  "version": "0.3.0",
+  "description": "抓取选定日期的六份电子报资讯（人民日报、证券时报、上海证券报、中国证券报、证券日报、经济日报）。",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://paper.people.com.cn/*",
+    "https://epaper.stcn.com/*",
+    "https://paper.cnstock.com/*",
+    "https://epaper.cs.com.cn/*",
+    "http://epaper.zqrb.cn/*",
+    "https://epaper.zqrb.cn/*",
+    "http://ipaper.ce.cn/*",
+    "http://dz.jjckb.cn/*"
+  ],
+  "action": {
+    "default_title": "News Scraper",
+    "default_popup": "src/popup/popup.html"
+  }
+}

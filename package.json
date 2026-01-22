@@ -1,0 +1,32 @@
+{
+  "name": "news-epaper-scraper-extension",
+  "version": "0.3.0",
+  "description": "A Chrome extension for scraping news articles from selected electronic newspapers.",
+  "main": "src/background/background.ts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --project tsconfig.json",
+    "watch": "tsc -w",
+    "start": "web-ext run",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "chrome",
+    "extension",
+    "scraper",
+    "news",
+    "csv"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^0.21.1",
+    "papaparse": "^5.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "eslint": "^7.32.0",
+    "web-ext": "^6.4.0"
+  }
+}

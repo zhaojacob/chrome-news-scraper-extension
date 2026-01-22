@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="popup.css" />
+    <title>电子报抓取</title>
+</head>
+<body>
+  <h1>电子报抓取</h1>
+  <div class="date-range">
+    <div class="field">
+      <label for="startDateInput">开始日期：</label>
+      <input type="date" id="startDateInput" />
+    </div>
+    <div class="field">
+      <label for="endDateInput">结束日期：</label>
+      <input type="date" id="endDateInput" />
+    </div>
+    <div class="date-note">
+      提示：开始日期和结束日期相同则抓取单日；部分报纸无周日版会自动跳过
+    </div>
+  </div>
+
+  <fieldset>
+    <legend>电子报（多选）</legend>
+    <label><input type="checkbox" value="rmrb" /> 人民日报</label>
+    <label><input type="checkbox" value="stcn" /> 证券时报</label>
+    <label><input type="checkbox" value="cnstock" /> 上海证券报</label>
+    <label><input type="checkbox" value="cs" /> 中国证券报</label>
+    <label><input type="checkbox" value="zqrb" /> 证券日报</label>
+    <label><input type="checkbox" value="ce" /> 经济日报</label>
+    <label><input type="checkbox" value="jjckb" /> 经济参考报</label>
+  </fieldset>
+
+  <div class="buttons">
+    <button id="parseBtn">网页解析</button>
+    <button id="downloadBtn" disabled>下载文件</button>
+  </div>
+
+  <div id="status" class="status"></div>
+  <div id="summary" class="summary"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
